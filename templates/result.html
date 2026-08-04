@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>Analysis Result</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>{{ movie_name }}</h1>
+
+      <!-- Overall Rating -->
+
+      <div class="result">
+        <h3>Overall Rating</h3>
+
+        <h2>{{ overall_score }}/10</h2>
+
+        <p>{{ quality }}</p>
+      </div>
+
+      <!-- Sentiment -->
+
+      <div class="result">
+        <h3>Review Sentiment</h3>
+
+        <p>
+          Sentiment:
+          <strong>{{ sentiment }}</strong>
+        </p>
+
+        <p>Confidence: {{ confidence }}%</p>
+      </div>
+
+      <!-- Rating Chart -->
+
+      <div class="result">
+        <h3>Ratings</h3>
+
+        <canvas id="ratingChart"></canvas>
+      </div>
+
+      <!-- Review -->
+
+      <div class="result">
+        <h3>Your Review</h3>
+
+        <p>{{ review }}</p>
+      </div>
+
+      <a href="/">Analyze another movie</a>
+    </div>
+
+    <script>
+      const ctx = document.getElementById("ratingChart");
+
+      new Chart(ctx, {
+        type: "bar",
+
+        data: {
+          labels: ["Story", "Acting", "Music", "Visuals", "Entertainment"],
+
+          datasets: [
+            {
+              label: "Rating",
+
+              data: [
+                Number("{{ story }}"),
+                Number("{{ acting }}"),
+                Number("{{ music }}"),
+                Number("{{ visuals }}"),
+                Number("{{ entertainment }}"),
+              ],
+
+              borderWidth: 1,
+            },
+          ],
+        },
+
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true,
+
+              max: 5,
+
+              ticks: {
+                stepSize: 1,
+              },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

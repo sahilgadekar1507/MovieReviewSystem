@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Review Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Movie Review Analysis</h1>
+
+    <form action="/analyze" method="POST">
+
+        <label>Movie Name</label>
+        <input type="text"
+               name="movie_name"
+               placeholder="Enter movie name"
+               required>
+
+        <h3>Rate the Movie</h3>
+
+        <!-- Story -->
+        <div class="rating-row">
+            <label>Story</label>
+
+            <input type="range"
+                   name="story"
+                   min="1"
+                   max="5"
+                   value="3"
+                   oninput="storyValue.innerText=this.value">
+
+            <span id="storyValue">3</span>/5
+        </div>
+
+
+        <!-- Acting -->
+        <div class="rating-row">
+            <label>Acting</label>
+
+            <input type="range"
+                   name="acting"
+                   min="1"
+                   max="5"
+                   value="3"
+                   oninput="actingValue.innerText=this.value">
+
+            <span id="actingValue">3</span>/5
+        </div>
+
+
+        <!-- Music -->
+        <div class="rating-row">
+            <label>Music</label>
+
+            <input type="range"
+                   name="music"
+                   min="1"
+                   max="5"
+                   value="3"
+                   oninput="musicValue.innerText=this.value">
+
+            <span id="musicValue">3</span>/5
+        </div>
+
+
+        <!-- Visuals -->
+        <div class="rating-row">
+            <label>Visuals</label>
+
+            <input type="range"
+                   name="visuals"
+                   min="1"
+                   max="5"
+                   value="3"
+                   oninput="visualsValue.innerText=this.value">
+
+            <span id="visualsValue">3</span>/5
+        </div>
+
+
+        <!-- Entertainment -->
+        <div class="rating-row">
+            <label>Entertainment</label>
+
+            <input type="range"
+                   name="entertainment"
+                   min="1"
+                   max="5"
+                   value="3"
+                   oninput="entertainmentValue.innerText=this.value">
+
+            <span id="entertainmentValue">3</span>/5
+        </div>
+
+
+        <label>Movie Review</label>
+
+        <textarea
+            name="review"
+            rows="5"
+            placeholder="Write your review here..."
+            required></textarea>
+
+        <button type="submit">Analyze</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
